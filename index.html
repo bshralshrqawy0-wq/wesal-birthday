@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10264d">
+<title>مفاجأة وصال 💙</title>
+<style>
+:root{--navy:#0b1834;--blue:#1d4e91;--blue2:#2d70c7;--ice:#eaf5ff;--gold:#ffd88a;--pink:#ffb9d1}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:#fff;font-family:Tahoma,Arial,sans-serif;background:radial-gradient(ellipse at top,#345d91 0,#172e57 42%,#081329 100%);overflow-x:hidden}
+button{font:inherit;cursor:pointer}
+.screen{display:none;min-height:100vh;align-items:center;justify-content:center;padding:22px}
+.screen.active{display:flex;animation:fade .7s ease}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.panel{width:min(100%,760px);margin:auto;padding:clamp(22px,5vw,42px);border:1px solid #ffffff35;border-radius:28px;background:#ffffff12;box-shadow:0 22px 70px #0005;backdrop-filter:blur(13px);text-align:center}
+h1{font-size:clamp(2rem,7vw,3.4rem);color:var(--gold);margin:0 0 14px}
+h2{font-size:clamp(1.35rem,4vw,2rem);margin:0 0 12px}
+p{line-height:2;color:#f0f6ff}
+.sub{color:#cfe3ff;font-size:.93rem}
+.btn{border:0;border-radius:999px;padding:13px 23px;font-weight:bold;background:linear-gradient(135deg,#ffe8ad,#ffc65d);color:#162747;box-shadow:0 8px 22px #0003;min-height:46px}
+.btn.alt{background:#ffffff1c;border:1px solid #ffffff65;color:white;box-shadow:none}
+.btn:active{transform:scale(.98)}
+input{display:block;width:100%;padding:15px 17px;border-radius:14px;border:1px solid #ffffff80;background:#fff;color:#15294a;font-size:17px;text-align:center;margin:16px 0;outline:none}
+.error{min-height:25px;color:#ffd1d1}
+.row{display:flex;gap:11px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:18px}
+.musicbox{display:inline-flex;align-items:center;gap:9px;margin:10px auto;padding:10px 14px;border-radius:30px;background:#ffffff16;border:1px solid #ffffff35}
+.musicbox button{border:0;background:none;color:#fff;font-weight:bold}
+.cake-wrap{padding:10px 0 20px;display:flex;justify-content:center}
+.cake{position:relative;width:260px;height:245px;filter:drop-shadow(0 16px 13px #0005)}
+.cake-plate{position:absolute;bottom:8px;left:0;width:260px;height:22px;border-radius:50%;background:linear-gradient(#f7f4ef,#b7c6d9);box-shadow:0 7px 0 #8296ad}
+.cake-bottom{position:absolute;bottom:30px;left:23px;width:214px;height:83px;border-radius:18px 18px 28px 28px;background:linear-gradient(90deg,#6e2e42,#b65c71 25%,#f0a0a6 52%,#a94c63 82%,#6e2e42);border-bottom:13px solid #f4c3b2}
+.cake-top{position:absolute;bottom:101px;left:23px;width:214px;height:58px;border-radius:50%;background:radial-gradient(ellipse at 50% 45%,#fff0d9,#f5c6ca 70%,#b75b72 72%);border:5px solid #f8d6cf}
+.cream{position:absolute;bottom:88px;left:29px;width:202px;height:25px;border-radius:50%;background:repeating-radial-gradient(ellipse at 50% 0,#fff4e7 0 10px,#f4b9c4 11px 17px)}
+.candle{position:absolute;bottom:153px;width:10px;height:48px;border-radius:5px;background:repeating-linear-gradient(45deg,#fff 0 7px,#78b8e8 7px 13px);z-index:2}
+.candle.c1{left:88px}.candle.c2{left:125px}.candle.c3{left:162px}
+.flame{position:absolute;bottom:198px;width:15px;height:22px;border-radius:60% 40% 60% 40%;background:radial-gradient(circle at 50% 65%,#fff8a6 0 20%,#ffb52f 45%,#ff7138 75%);transform:rotate(45deg);animation:flicker .8s infinite alternate;z-index:3}
+.flame.f1{left:86px}.flame.f2{left:123px}.flame.f3{left:160px}
+@keyframes flicker{to{transform:rotate(35deg) scale(.86);opacity:.8}}
+.main-panel{width:min(100%,900px);padding:clamp(17px,4vw,34px)}
+.top-pair{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:24px auto;max-width:660px}
+.top-pair figure{margin:0;padding:7px;border-radius:21px;background:linear-gradient(135deg,#ffe4a5,#9bc8ff,#f6bad6);box-shadow:0 10px 26px #0004}
+.top-pair img{display:block;width:100%;height:clamp(190px,42vw,330px);object-fit:cover;object-position:center;border-radius:15px}
+figcaption{font-size:.86rem;color:#15294a;font-weight:bold;padding:7px 2px 2px}
+.counter-box{margin:22px auto;padding:17px;border-radius:20px;background:linear-gradient(135deg,#153b70,#2868ad);border:1px solid #ffffff45}
+.counter{font-size:clamp(1.35rem,5vw,2.2rem);font-weight:bold;color:#ffe3a1;margin-top:7px}
+.heart-note{position:relative;margin:28px auto;padding:30px 25px;max-width:760px;background:linear-gradient(145deg,#164c91,#236fc1);border:1px solid #8ec8ff;border-radius:28px;box-shadow:0 15px 38px #0004}
+.heart-note:before{content:"💙";font-size:42px;display:block;margin-bottom:6px}
+.heart-note p{font-size:clamp(1rem,2.5vw,1.12rem);text-align:right;margin:0;line-height:2.15}
+.section-title{margin:34px 0 15px;color:#ffe1a1}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:18px auto;max-width:720px}
+.gallery figure{margin:0;padding:7px;background:#ffffff18;border:1px solid #ffffff40;border-radius:18px;overflow:hidden}
+.gallery img{width:100%;height:clamp(170px,40vw,280px);object-fit:cover;display:block;border-radius:13px}
+.gallery figcaption{color:#e9f4ff}
+.scraps{display:grid;grid-template-columns:1fr;gap:15px;max-width:660px;margin:18px auto}
+.scraps button{padding:0;border:2px solid #ffffff75;border-radius:17px;background:#fff;overflow:hidden;box-shadow:0 8px 22px #0003}
+.scraps img{display:block;width:100%;height:auto;max-height:520px;object-fit:contain;background:#f5f5f5}
+.hint{font-size:.88rem;color:#d4e6ff}
+#lightbox{display:none;position:fixed;inset:0;background:#000d;z-index:10;align-items:center;justify-content:center;padding:18px}
+#lightbox.open{display:flex}
+#lightbox img{max-width:96vw;max-height:90vh;object-fit:contain;border-radius:12px}
+#lightbox button{position:absolute;top:15px;left:15px;border:0;border-radius:50%;width:44px;height:44px;background:#fff;color:#10264d;font-size:24px}
+.float{position:fixed;bottom:-50px;z-index:0;pointer-events:none;animation:rise linear forwards}
+@keyframes rise{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+footer{margin-top:28px;color:#c7dcf6;font-size:.85rem}
+@media(max-width:480px){.screen{padding:13px}.panel{border-radius:22px}.top-pair{gap:8px}.top-pair figure{padding:5px}.top-pair img{height:205px}.gallery{gap:9px}.gallery img{height:165px}.heart-note{padding:24px 18px}.cake{transform:scale(.9)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
+
+.heart-menu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,3vw,22px);max-width:620px;margin:24px auto 10px}
+.heart-choice{border:0;background:transparent;padding:8px 2px;display:flex;align-items:center;justify-content:center;min-height:100px;transition:transform .18s ease;filter:drop-shadow(0 8px 10px #0005)}
+.heart-choice:active{transform:scale(.9)}
+.heart-choice span{font-size:clamp(48px,12vw,78px);line-height:1}
+.heart-view{display:none;position:fixed;inset:0;z-index:20;background:#061126ed;align-items:center;justify-content:center;padding:16px}
+.heart-view.open{display:flex}
+.heart-view-card{width:min(94vw,650px);max-height:92vh;overflow:auto;background:linear-gradient(145deg,#164c91,#236fc1);border:1px solid #a6d6ff;border-radius:24px;padding:16px;box-shadow:0 20px 60px #0008;text-align:center}
+.heart-view-card img{display:block;max-width:100%;max-height:72vh;object-fit:contain;margin:8px auto;border-radius:12px;background:#fff}
+.heart-view-card button{border:0;border-radius:30px;padding:10px 22px;background:#ffe0a0;color:#14284a;font-weight:bold;margin-top:10px}
+@media(max-width:420px){.heart-menu{gap:3px}.heart-choice{min-height:78px}.heart-choice span{font-size:54px}}
+
+</style>
+</head>
+<body>
+<section id="passwordScreen" class="screen active">
+ <div class="panel">
+  <div style="font-size:52px">🎁✨</div>
+  <h1>مفاجأة صغيرة ليكي</h1>
+  <p>في يوم مميز لشخص مميز… اكتبي كلمة السر عشان نبدأ 💙</p>
+  <input id="password" type="password" placeholder="كلمة السر" autocomplete="off" aria-label="كلمة السر">
+  <div class="row"><button class="btn" id="unlock">افتحي المفاجأة</button></div>
+  <div class="error" id="error" aria-live="polite"></div>
+  <div class="musicbox"><span>🎶</span><button id="birthdaySong">تشغيل Happy Birthday to You</button></div>
+  <p class="sub">اضغطي على زر الأغنية لو حابة تسمعيها وإنتِ في صفحة كلمة السر.</p>
+ </div>
+</section>
+
+<section id="cakeScreen" class="screen">
+ <div class="panel">
+  <div class="cake-wrap" aria-label="تورتة عيد ميلاد بثلاث شمعات">
+   <div class="cake">
+    <div class="cake-plate"></div><div class="cake-bottom"></div><div class="cake-top"></div><div class="cream"></div>
+    <div class="candle c1"></div><div class="candle c2"></div><div class="candle c3"></div>
+    <div class="flame f1"></div><div class="flame f2"></div><div class="flame f3"></div>
+   </div>
+  </div>
+  <h1>كل سنة وإنتِ طيبة يا وصال 🎂</h1>
+  <p>أتمنى لك سنة جديدة مليانة فرح وراحة بال ونجاحات، وتكون أيامك كلها أحلى من اللي قبلها.</p>
+  <p>خدي لحظة حلوة، واتمني أمنية جميلة… ✨</p>
+  <div class="row"><button class="btn" id="enterMain">افتحي باقي المفاجأة 💙</button></div>
+  <p class="sub">أغنية عيد الميلاد بالمصري شغالة في الخلفية وبتتكرر.</p>
+  <div class="row"><button class="btn alt" id="musicToggle">تشغيل / إيقاف الموسيقى 🎵</button></div>
+ </div>
+</section>
+
+<section id="mainScreen" class="screen">
+ <div class="panel main-panel">
+  <span style="display:inline-block;padding:8px 16px;border-radius:30px;background:#ffffff1c;border:1px solid #ffffff40">💙 يوم مميز وذكريات حلوة 💙</span>
+  <h1 style="margin-top:15px">وصال… كل سنة وإنتِ بخير</h1>
+  <p>جمعتلك هنا شوية صور ورسائل وذكريات، عشان تفضلي فاكرة إن في تفاصيل صغيرة بتخلّي الأيام مميزة، وإنك تستاهلي كل خير وفرحة ونجاح.</p>
+
+  <div class="top-pair">
+   <figure><img src="7563.jpg" alt="صورة صاحب المفاجأة"><figcaption>أنا</figcaption></figure>
+   <figure><img src="44562.jpg" alt="صورة وصال"><figcaption>وصال</figcaption></figure>
+  </div>
+
+  <div class="counter-box">
+   <div>من يوم بداية الحكاية — 4 أغسطس 2026</div>
+   <div class="counter" id="counter">بنحسب الأيام…</div>
+   <div class="sub" id="sinceDate"></div>
+  </div>
+
+  <div class="heart-note">
+   <p>
+    يا وصال، كل سنة وإنتِ طيبة، ويارب تكون السنة الجديدة بداية لحاجات جميلة كتير في حياتك. أتمنى تلاقي فيها راحة لقلبك، ونجاح في كل خطوة، وأيام فيها ضحك وذكريات تفرّحك.<br><br>
+    بحب إن الذكريات الحلوة ساعات بتكون في أبسط التفاصيل: صورة عفوية، كلمة في وقتها، ضحكة من القلب، أو موقف صغير يفضل فاكرينه. وكل صورة من الصور اللي هنا ليها حكاية وتفصيلة مختلفة، وعلشان كده حبيت أجمعهم في مكان واحد.<br><br>
+    أتمنى تفضلي دايمًا واثقة في نفسك وفي قدراتك، وتحققي الحاجات اللي بتحلمي بيها واحدة واحدة. ولو قابلتك أيام صعبة، افتكري إن كل يوم بيعدّي بيعلّمنا حاجة، وإن بعد التعب بييجي وقت أهدى وأحلى بإذن الله.<br><br>
+    شكرًا على كل ذكرى لطيفة وكل لحظة حلوة. أتمنى لك قلب مرتاح، وضحكة دايمة، وناس طيبة حواليكي، وسنة مليانة أخبار حلوة. كل سنة وإنتِ بخير يا وصال. 💙
+   </p>
+  </div>
+
+  <h2 class="section-title">صور وصال 📸</h2>
+  <div class="gallery">
+   <figure><img src="44555.jpg" alt="صورة وصال 1"><figcaption>ذكرى حلوة</figcaption></figure>
+   <figure><img src="44557.jpg" alt="صورة وصال 2"><figcaption>ابتسامة جميلة</figcaption></figure>
+   <figure><img src="44563.jpg" alt="صورة وصال 3"><figcaption>تفصيلة من الذكريات</figcaption></figure>
+   <figure><img src="44558.jpg" alt="صورة وصال 4"><figcaption>لحظة مميزة</figcaption></figure>
+   <figure><img src="44561.jpg" alt="صورة وصال 5"><figcaption>ذكرى تانية</figcaption></figure>
+   <figure><img src="44554.jpg" alt="صورة وصال 6"><figcaption>من الصور المفضلة</figcaption></figure>
+  </div>
+
+  <h2 class="section-title">اختاري قلب 💙</h2>
+  <p>كل قلب جواه ذكرى أو رسالة… اضغطي على القلب عشان تفتحي اللي جواه.</p>
+  <div class="heart-menu" aria-label="أربع قلوب للذكريات">
+   <button type="button" class="heart-choice" data-memory="44553.jpg" aria-label="افتحي القلب الأول"><span>💙</span></button>
+   <button type="button" class="heart-choice" data-memory="44559.jpg" aria-label="افتحي القلب الثاني"><span>💙</span></button>
+   <button type="button" class="heart-choice" data-memory="44556.jpg" aria-label="افتحي القلب الثالث"><span>💙</span></button>
+   <button type="button" class="heart-choice" data-memory="44552.jpg" aria-label="افتحي القلب الرابع"><span>💙</span></button>
+  </div>
+  <div class="row">
+   <button class="btn alt" id="musicToggleMain">تشغيل / إيقاف الموسيقى 🎵</button>
+   <button class="btn alt" id="hearts">ابعتي قلوب 💙</button>
+   <button class="btn alt" id="backTop">ارجعي لأول الصفحة ↑</button>
+  </div>
+  <footer>اتعملت بكل اهتمام علشان تكون مفاجأة لطيفة ليكي 💙</footer>
+ </div>
+</section>
+
+<div class="heart-view" id="heartView" role="dialog" aria-modal="true" aria-label="الذكرى داخل القلب">
+ <div class="heart-view-card">
+  <img id="memoryImage" src="" alt="الذكرى داخل القلب">
+  <button type="button" id="closeMemory">إغلاق القلب</button>
+ </div>
+</div>
+<audio id="song1" preload="auto"><source src="عيد ميلاد.mp3" type="audio/mpeg"></audio>
+<audio id="song2" preload="auto" loop><source src="عيد ميلا 2.mp3" type="audio/mpeg"></audio>
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="عرض الصورة الكبيرة"><button id="closeLightbox" aria-label="إغلاق">×</button><img id="largeImage" alt="الصورة بحجم كبير"></div>
+
+<script>
+const el=id=>document.getElementById(id);
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));el(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+function playAudio(audio){audio.play().catch(()=>{});}
+el('birthdaySong').addEventListener('click',()=>{el('song2').pause();el('song1').currentTime=0;playAudio(el('song1'));});
+el('unlock').addEventListener('click',()=>{
+ if(el('password').value.trim()==='7abibi'){
+  el('error').textContent='';el('song1').pause();el('song1').currentTime=0;
+  show('cakeScreen');el('song2').currentTime=0;playAudio(el('song2'));
+ }else{el('error').textContent='كلمة السر مش مظبوطة، جربي تاني 💙';}
+});
+el('password').addEventListener('keydown',e=>{if(e.key==='Enter')el('unlock').click();});
+el('enterMain').addEventListener('click',()=>{show('mainScreen');playAudio(el('song2'));updateCounter();});
+function addMonthsClamped(date, count){
+ const d=new Date(date);
+ const day=d.getDate();
+ d.setDate(1);
+ d.setMonth(d.getMonth()+count);
+ const last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();
+ d.setDate(Math.min(day,last));
+ return d;
+}
+function updateCounter(){
+ const start=new Date(2026,7,4,0,0,0);
+ const now=new Date();
+ if(now<start){
+  el('counter').textContent='بداية الحكاية قريبًا 💙';
+  el('sinceDate').textContent='4 أغسطس 2026';
+  return;
+ }
+ let totalMonths=(now.getFullYear()-start.getFullYear())*12+(now.getMonth()-start.getMonth());
+ while(totalMonths>0 && addMonthsClamped(start,totalMonths)>now) totalMonths--;
+ let cursor=addMonthsClamped(start,totalMonths);
+ const years=Math.floor(totalMonths/12);
+ const months=totalMonths%12;
+ let remaining=Math.max(0,now-cursor);
+ const dayMs=86400000, hourMs=3600000, minuteMs=60000;
+ const days=Math.floor(remaining/dayMs); remaining%=dayMs;
+ const hours=Math.floor(remaining/hourMs); remaining%=hourMs;
+ const minutes=Math.floor(remaining/minuteMs); remaining%=minuteMs;
+ const seconds=Math.floor(remaining/1000);
+ const n=x=>x.toLocaleString('ar-EG');
+ el('counter').textContent=`${n(years)} سنة · ${n(months)} شهر · ${n(days)} يوم`;
+ el('sinceDate').textContent=`${n(hours)} ساعة · ${n(minutes)} دقيقة · ${n(seconds)} ثانية`;
+}
+document.querySelectorAll('.heart-choice').forEach(button=>{
+ button.addEventListener('click',()=>{
+  el('memoryImage').src=button.dataset.memory;
+  el('heartView').classList.add('open');
+ });
+});
+function closeMemory(){el('heartView').classList.remove('open');el('memoryImage').src='';}
+el('closeMemory').addEventListener('click',closeMemory);
+el('heartView').addEventListener('click',e=>{if(e.target===el('heartView'))closeMemory();});
+function closeBox(){el('lightbox').classList.remove('open');}
+el('closeLightbox').addEventListener('click',closeBox);
+el('lightbox').addEventListener('click',e=>{if(e.target===el('lightbox'))closeBox();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeBox();});
+function floatHeart(){
+ const h=document.createElement('span');h.className='float';h.textContent=['💙','💖','💕','✨'][Math.floor(Math.random()*4)];
+ h.style.left=Math.random()*94+'vw';h.style.fontSize=(20+Math.random()*22)+'px';h.style.animationDuration=(4+Math.random()*3)+'s';
+ document.body.appendChild(h);setTimeout(()=>h.remove(),7500);
+}
+el('hearts').addEventListener('click',()=>{for(let i=0;i<14;i++)setTimeout(floatHeart,i*110);});
+el('backTop').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+function toggleSecondSong(){
+ const song=el('song2');
+ if(song.paused){playAudio(song);}else{song.pause();}
+}
+el('musicToggle').addEventListener('click',toggleSecondSong);
+el('musicToggleMain').addEventListener('click',toggleSecondSong);
+setInterval(updateCounter,1000);
+updateCounter();
+</script>
+</body>
+</html>
