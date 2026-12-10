@@ -9,7 +9,8 @@
 .heart-section{margin:28px 0;padding:20px 12px;border-radius:22px;background:#ffffff0b;border:1px solid #ffffff25}
 .blue-heart-menu .heart-choice{background:linear-gradient(145deg,#a9dfff55,#4c91df55);border-color:#9ed5ff88}
 .red-heart-menu .heart-choice{background:linear-gradient(145deg,#ffb2ca55,#c84f8055);border-color:#ffc0d388}
-.heart-view-card{background:linear-gradient(145deg,#fffdf6,#fff0d8);border:2px solid #e7c98f;box-shadow:0 22px 70px #0008;position:relative}
+.heart-view-card{background:linear-gradient(145deg,#fffdf6,#fff0d8);border:2px solid 
+  #e7c98f;box-shadow:0 22px 70px #0008;position:relative}
 .heart-view-card:before{content:"";display:block;width:58px;height:5px;border-radius:9px;background:#d7c6a4;margin:0 auto 18px}
 #heartMessage{font-size:1.12rem;line-height:2.1;white-space:normal}
 </style></head>
@@ -31,8 +32,7 @@
 <button class="heart-choice blue-heart-choice" data-message="مش عايزك تصدقي وعود كبيرة من غير أفعال؛ عايز الأيام تثبتلك إن كلامي ليه معنى، وإن اللي جاي يكون أحنّ وأجمل. ❤️">💙</button>
 </div>
 </section>
-<h2>صور وصال 📸</h2>
-<div class="gallery"><figure><img src="44555.jpg" alt="صورة 1"><figcaption>ذكرى حلوة</figcaption></figure><figure><img src="44557.jpg" alt="صورة 2"><figcaption>ابتسامة جميلة</figcaption></figure><figure><img src="44563.jpg" alt="صورة 3"><figcaption>تفصيلة من الذكريات</figcaption></figure><figure><img src="44558.jpg" alt="صورة 4"><figcaption>لحظة مميزة</figcaption></figure><figure><img src="44561.jpg" alt="صورة 5"><figcaption>ذكرى تانية</figcaption></figure><figure><img src="44554.jpg" alt="صورة 6"><figcaption>من الصور المفضلة</figcaption></figure></div>
+<h2>صور وصال 📸</h2><div class="gallery"><figure><img src="44555.jpg" alt="صورة 1"><figcaption>ذكرى حلوة</figcaption></figure><figure><img src="44557.jpg" alt="صورة 2"><figcaption>ابتسامة جميلة</figcaption></figure><figure><img src="44563.jpg" alt="صورة 3"><figcaption>تفصيلة من الذكريات</figcaption></figure><figure><img src="44558.jpg" alt="صورة 4"><figcaption>لحظة مميزة</figcaption></figure><figure><img src="44561.jpg" alt="صورة 5"><figcaption>ذكرى تانية</figcaption></figure><figure><img src="44554.jpg" alt="صورة 6"><figcaption>من الصور المفضلة</figcaption></figure></div>
 <section class="game-hub"><h2>🎮 رحلة حكايتنا – من مصر لتونس</h2><p>كل اختيار يفتحلك مفاجأة جديدة. خدي وقتك واستمتعي ❤️</p>
 <div class="stage-grid"><button class="stage-card" data-stage="quiz">🧩<strong>اختبري ذاكرتك</strong><small>أسئلة واختيارات</small></button><button class="stage-card" data-stage="memory">💌<strong>صندوق الذكريات</strong><small>رسائل مخفية</small></button><button class="stage-card" data-stage="collect">💖<strong>اجمعي القلوب</strong><small>لعبة لطيفة</small></button><button class="stage-card" data-stage="promise">🌍<strong>من مصر لتونس</strong><small>حكاية المسافة</small></button></div>
 <div class="game-box" id="quizGame"><h2 id="quizTitle"></h2><p id="quizQuestion"></p><div class="answer-list" id="quizAnswers"></div><div class="game-feedback" id="quizFeedback"></div><div class="progress-track"><div class="progress-fill" id="quizProgress"></div></div><button class="btn alt" id="nextQuestion" style="display:none">السؤال اللي بعده ←</button></div>
@@ -61,17 +61,17 @@ function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.re
 function stopSongs(){el('song1').pause();el('song2').pause()}
 function play(a){a.play().catch(()=>{})}
 el('birthdaySong').onclick=()=>{if(el('song1').paused){stopSongs();play(el('song1'))}else el('song1').pause()};
-el('unlock').onclick=()=>{if(el('password').value.trim()==='7abibi'){el('error').textContent='';show('cakeScreen');stopSongs();play(el('song1'))}else el('error').textContent='كلمة السر مش مظبوطة، جربي تاني 💙'};
+el('unlock').onclick=()=>{if(el('password').value.trim()==='7abibi'){el('error').textContent='';show('cakeScreen');stopSongs();play(el('song2'))}else el('error').textContent='كلمة السر مش مظبوطة، جربي تاني 💙'};
 el('password').onkeydown=e=>{if(e.key==='Enter')el('unlock').click()};
-el('enterMain').onclick=()=>{show('mainScreen');stopSongs();play(el('song2'));updateCounter()};
+el('enterMain').onclick=()=>{show('mainScreen');stopSongs();play(el('song1'));updateCounter()};
 el('blowCandles').onclick=()=>{document.querySelectorAll('.flame').forEach(x=>x.style.display='none');el('blowCandles').textContent='أمنية جميلة اتحققت ✨';for(let i=0;i<16;i++)setTimeout(floatHeart,i*90)};
-el('musicToggle').onclick=()=>{let a=el('song1');if(a.paused){stopSongs();play(a)}else a.pause()};
-el('musicToggleMain').onclick=()=>{let a=el('song2');if(a.paused){stopSongs();play(a)}else a.pause()};
-el('journeyMusic').onclick=()=>{let a=el('song2');if(a.paused){stopSongs();play(a)}else a.pause()};
+el('musicToggle').onclick=()=>{let a=el('song2');if(a.paused){stopSongs();play(a)}else a.pause()};
+el('musicToggleMain').onclick=()=>{let a=el('song1');if(a.paused){stopSongs();play(a)}else a.pause()};
+el('journeyMusic').onclick=()=>{let a=el('song1');if(a.paused){stopSongs();play(a)}else a.pause()};
 function digit(id,v){let n=el(id),t=String(v).padStart(id==='days'?1:2,'0');if(n.textContent!==t){n.textContent=t;n.classList.remove('flip');void n.offsetWidth;n.classList.add('flip')}}
 function updateCounter(){let start=new Date(2026,7,4),now=new Date();if(now<start){['days','hours','minutes','seconds'].forEach(x=>digit(x,0));el('sinceDate').textContent='بداية الحكاية يوم 4 أغسطس 2026 💙';return}let ms=now-start,d=Math.floor(ms/86400000);ms%=86400000;let h=Math.floor(ms/3600000);ms%=3600000;let m=Math.floor(ms/60000);ms%=60000;let s=Math.floor(ms/1000);digit('days',d.toLocaleString('ar-EG'));digit('hours',h.toLocaleString('ar-EG'));digit('minutes',m.toLocaleString('ar-EG'));digit('seconds',s.toLocaleString('ar-EG'));el('sinceDate').textContent='من يوم 4 أغسطس 2026'}
 setInterval(updateCounter,1000);updateCounter();
-  let opened=new Set();
+let opened=new Set();
 document.querySelectorAll('.heart-choice').forEach((b,i)=>b.onclick=()=>{
  el('heartMessage').textContent=b.dataset.message||'رسالة ليكي ❤️';
  el('heartView').classList.add('open');
@@ -92,7 +92,7 @@ el('hearts').onclick=()=>{for(let i=0;i<14;i++)setTimeout(floatHeart,i*100)};el(
 let gameBoxes={quiz:'quizGame',memory:'memoryGame',collect:'collectGame',promise:'promiseGame'};
 document.querySelectorAll('[data-stage]').forEach(b=>b.onclick=()=>{Object.values(gameBoxes).forEach(id=>el(id).classList.remove('open'));el(gameBoxes[b.dataset.stage]).classList.add('open');el(gameBoxes[b.dataset.stage]).scrollIntoView({behavior:'smooth',block:'center'})});
 document.querySelectorAll('.memory-box').forEach(b=>b.onclick=()=>{el('memoryFeedback').textContent=b.dataset.memory;b.textContent='💝 اتفتح الصندوق';b.disabled=true});
-let questions=[{q:'لو رجعنا لأول أيام التعارف، إيه أكتر حاجة تستاهل نحتفظ بيها؟',a:['أول كلام وضحكة','التفاصيل الصغيرة','إننا اتعلمنا نفهم بعض','كل ده مع بعض'],m:'كل بداية ليها تفاصيلها، وأجمل حاجة إن كل واحد فينا يقدر يفتكرها بطريقته. ❤️'},{q:'لما المسافة تبقى صعبة، إيه أكتر حاجة بتفرق؟',a:['كلمة تطمّن','وقت نسمع فيه بعض','الصبر والتفاهم','كلهم مهمين'],m:'المسافة مش سهلة، وعشان كده الاهتمام والتواصل والصبر بيفرقوا فعلًا. 💗'},{q:'لو عندنا يوم كامل من غير مسافة، نبدأ بإيه؟',a:['نتمشى ونتكلم','نضحك على ذكرياتنا','نعمل ذكرى جديدة','نعيش اليوم من غير استعجال'],m:'أجمل أمنية إن اليوم ده ييجي ونختار تفاصيله سوا. ✨'},{q:'إيه اللي تتمني يزيد في الأيام الجاية؟',a:['الضحك واللحظات الحلوة','الفهم والاحتواء','الصدق والاهتمام','كل ده وأكثر'],m:'يا رب اللي جاي يكون أحنّ، وفيه كلام واضح واهتمام متبادل وأيام حلوة.'}];let qi=0;
+  let questions=[{q:'لو رجعنا لأول أيام التعارف، إيه أكتر حاجة تستاهل نحتفظ بيها؟',a:['أول كلام وضحكة','التفاصيل الصغيرة','إننا اتعلمنا نفهم بعض','كل ده مع بعض'],m:'كل بداية ليها تفاصيلها، وأجمل حاجة إن كل واحد فينا يقدر يفتكرها بطريقته. ❤️'},{q:'لما المسافة تبقى صعبة، إيه أكتر حاجة بتفرق؟',a:['كلمة تطمّن','وقت نسمع فيه بعض','الصبر والتفاهم','كلهم مهمين'],m:'المسافة مش سهلة، وعشان كده الاهتمام والتواصل والصبر بيفرقوا فعلًا. 💗'},{q:'لو عندنا يوم كامل من غير مسافة، نبدأ بإيه؟',a:['نتمشى ونتكلم','نضحك على ذكرياتنا','نعمل ذكرى جديدة','نعيش اليوم من غير استعجال'],m:'أجمل أمنية إن اليوم ده ييجي ونختار تفاصيله سوا. ✨'},{q:'إيه اللي تتمني يزيد في الأيام الجاية؟',a:['الضحك واللحظات الحلوة','الفهم والاحتواء','الصدق والاهتمام','كل ده وأكثر'],m:'يا رب اللي جاي يكون أحنّ، وفيه كلام واضح واهتمام متبادل وأيام حلوة.'}];let qi=0;
 function renderQuestion(){let q=questions[qi];el('quizTitle').textContent=`السؤال ${qi+1} من ${questions.length}`;el('quizQuestion').textContent=q.q;el('quizAnswers').innerHTML='';q.a.forEach(a=>{let b=document.createElement('button');b.className='answer-btn';b.textContent=a;b.onclick=()=>{[...el('quizAnswers').children].forEach(x=>x.disabled=true);el('quizFeedback').textContent=q.m;el('nextQuestion').style.display='inline-block';el('quizProgress').style.width=((qi+1)/questions.length*100)+'%'};el('quizAnswers').appendChild(b)});el('quizFeedback').textContent='اختاري الإجابة الأقرب لقلبك… مفيش إجابة غلط.';el('nextQuestion').style.display='none'}
 renderQuestion();el('nextQuestion').onclick=()=>{qi=(qi+1)%questions.length;renderQuestion()};
 let collected=0;function renderCollect(){el('collectFeedback').textContent=`${collected} من 5 قلوب`;el('gameHearts').innerHTML='';for(let i=0;i<5;i++){let b=document.createElement('button');b.className='game-heart';b.textContent=i<collected?'💗':'❤️';b.disabled=i<collected;b.onclick=()=>{if(collected<5){collected++;renderCollect();if(collected===5)el('collectPrize').classList.add('show')}};el('gameHearts').appendChild(b)}}
